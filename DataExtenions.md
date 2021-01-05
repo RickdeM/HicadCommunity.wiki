@@ -288,6 +288,29 @@ n.Rotate(
 );
 ```
 
+## SetPartsListRelevant
+
+Change the PartsListRelevant of the given Node
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|isRelevant|bool|Flag for BOM relevant or not|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Mark the Node as BOM relevant
+n.SetPartsListRelevant(true);
+// Mark the Node as BOM irrelevant
+n.SetPartsListRelevant(false);
+```
+
 # Scene
 
 ## Activate
