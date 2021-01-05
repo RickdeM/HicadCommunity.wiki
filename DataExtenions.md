@@ -1,3 +1,21 @@
+# AttributeSet
+
+## SetObjectValue
+
+Create/Update a Attribute value or delete it
+Due to some incorrect object casting with default methond 'SetValue' this extension method overrides some default object types
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Create/Update the attribute U_ATTR
+n.AttributeSet.SetObjectValue("U_ATTR", "VALUE");
+```
+
 # Node
 
 ## GetEdges
