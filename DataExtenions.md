@@ -426,6 +426,23 @@ Save the current drawing
 
 **Returns** `self`
 
+# String
+
+## ParseProductPath
+
+Parse a product path to a local/network file/directory
+
+**Returns** `string`
+
+**Example**
+
+```cs
+string file = "Y:test.sza";
+// Y path is by default C:\Hicad\Custom, See Hicad\exe\filegrup.dat for available paths
+// Result would be C:\Hicad\Custom\test.sza
+string realFile = file.ParseProductPath();
+```
+
 # UnconstrainedContext
 
 ## CloseAllDrawings
