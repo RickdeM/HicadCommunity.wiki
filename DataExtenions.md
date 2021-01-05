@@ -112,3 +112,107 @@ Save the current drawing
 |save|ISD.CAD.Contexts.Settings.SavePartReferences|How to handle the saving of external referenced parts|
 
 **Returns** `self`
+
+# UnconstrainedContext
+
+## CloseAllDrawings
+
+Close all open drawings
+
+**Parameters:**
+|Parameter|Type|Description|
+|---|---|---|
+|save|bool|Save the drawings before closing it|
+|savePartReference|ISD.CAD.Contexts.Settings.SavePartReferences|How to handle the saving of external referenced parts|
+
+**Returns** `void`
+
+**Example**
+
+```cs
+Context.CloseAllDrawings(true, SavePartReferences.Modified);
+```
+
+## CreateCoordinateSystemOrthonogal
+
+Creata a CoordinateSystem Orthonogal from 3 given points
+
+**Parameters:**
+|Parameter|Type|Description|
+|---|---|---|
+|pointO|ISD.Math.Point3D|Origion Point|
+|pointX|ISD.Math.Point3D|Point on the X-axis|
+|pointY|ISD.Math.Point3D|Point on the Y-axis|
+
+**Returns** `ISD.CAD.Data.CoordinateSystem`
+
+**Example**
+
+```cs
+//      Y
+//      ^
+//  O - - - > X
+CoordinateSystem cs = Context.CreateCoordinateSystemOrthonogal(
+	new Point3D(0,0,0),
+	new Point3D(8,0,0),
+	new Point3D(4,2,0)
+);
+```
+
+## GetActiveSheetMetalNode
+
+Get the active SheetMetal node if present
+
+**Returns** `ISD.CAD.Data.Node`
+
+**Example**
+
+```cs
+Node n = Context.GetActiveSheetMetalNode();
+```
+
+## GetCatalogDirectory
+
+Get the active Cataloge directory
+
+**Returns** `string`
+
+**Example**
+
+```cs
+string catDir = Context.GetCatalogDirectory();
+```
+
+## GetCfgdbDirectory
+
+Get the active CfgDB directory
+
+**Returns** `string`
+
+**Example**
+
+```cs
+string cfgDBDir = Context.GetCfgdbDirectory();
+```
+
+## OpenNewSlot
+
+Open a new slot with an existing drawing
+
+**Parameters:**
+|Parameter|Type|Description|
+|---|---|---|
+|sceneName|string|FileName to open/create|
+|readOnly|bool|When opening existing document, open in readonly mode|
+|update|ISD.CAD.Contexts.Settings.UpdatePartReferences|How to handle the updating of external referenced parts|
+
+**Returns** `ISD.CAD.Data.Scene`
+
+**Example**
+
+```cs
+Scene s = Context.OpenNewSlot(@"C:\temp\test.sza", false, UpdatePartReferences.Newer);
+```
+
+
+
