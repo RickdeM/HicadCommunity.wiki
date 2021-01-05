@@ -1,3 +1,293 @@
+# Node
+
+## GetEdges
+
+Get all the edges of a Node
+
+**Returns** `System.Collections.Generic.List<ISD.CAD.Data.Edge>`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get all Edges of the Node
+List<Edge> edge = n.GetEdges();
+```
+
+## GetFacets
+
+Get all the Facets of a Node
+
+**Returns** `System.Collections.Generic.List<ISD.CAD.Data.Facet>`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get all Facets of the Node
+List<Facet> faces = n.GetFacets();
+```
+
+## GetMaterialName
+
+Get the material name from the Node
+
+**Returns** `string`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get the material name from the Node
+string materialName = n.GetMaterialName();
+```
+
+## GetMaterialSize
+
+Get the material size from the Node
+
+**Returns** `double`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get the material size from the Node
+double materialSize = n.GetMaterialSize();
+```
+
+## GetPart
+
+Get the Part beloning to the NodeNode
+
+**Returns** `ISD.CAD.Data.Part`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get the Part name from the Node (Higher level)
+Part p = n.GetPart();
+```
+
+## GetProductStructure
+
+Get a List of Nodes which are PartsListRelevant, scans the Node entire TreeNode and only considers 1 level.
+
+**Returns** `System.Collections.Generic.List<ISD.CAD.Data.Node>`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get the Product Structure from the Node
+IEnumerable<Node> pds = n.GetProductStructure();
+```
+
+## IsReferenced
+
+Checks if the Node is Referenced
+
+**Returns** `bool`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Check if the Node is Referenced
+bool isReferenced = n.IsReferenced();
+```
+
+## IsReferencedExternal
+
+Checks if the Node is Referenced External (KRA)
+
+**Returns** `bool`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Check if the Node is Referenced External
+bool isReferencedExt = n.IsReferencedExternal();
+```
+
+## IsReferencedInternal
+
+Checks if the Node is Referenced Internal
+
+**Returns** `bool`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Check if the Node is Referenced Internal
+bool isReferencedInt = n.IsReferencedInternal();
+```
+
+## Move
+
+Move (Transform) a Node
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|start|ISD.Math.Point3D|Start point|
+|end|ISD.Math.Point3D|End point|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Move the Node 100 up
+n.Move(new Point3D(0, 0, 0), new Point3D(0, 0, 100));
+```
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|vec|ISD.Math.Vector3D|Vector used for transformation|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Move the Node 100 up
+n.Move(new Vector3D(new Point3D(0, 0, 0), new Point3D(0, 0, 100)));
+```
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|start|ISD.Math.WorkingPlane|Start WorkingPlane for transformation|
+|end|ISD.Math.WorkingPlane|End WorkingPlane for transformation|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Select and create start/end WorkingPlane
+WorkingPlane start = WorkingPlaneCreator.CreateInteractive();
+WorkingPlane end = WorkingPlaneCreator.CreateInteractive();
+// Move and rotate the part between the WorkingPlanes
+n.Move(start,end);
+```
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|start|ISD.Math.CoordinateSystem|Start CoordinateSystem for transformation|
+|end|ISD.Math.WorkingPlane|End WorkingPlane for transformation|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Get the active CoordinateSystem
+CoordinateSystem start = Context.ActiveCoorSys;
+// Select and create /end WorkingPlane
+WorkingPlane end = WorkingPlaneCreator.CreateInteractive();
+// Move and rotate the part between the WorkingPlanes
+n.Move(start,end);
+```
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|start|ISD.Math.WorkingPlane|Start WorkingPlane for transformation|
+|end|ISD.Math.CoordinateSystem|End CoordinateSystem for transformation|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Select and create /end WorkingPlane
+WorkingPlane start = WorkingPlaneCreator.CreateInteractive();
+// Get the active CoordinateSystem
+CoordinateSystem end = Context.ActiveCoorSys;
+// Move and rotate the part between the WorkingPlanes
+n.Move(start,end);
+```
+
+**Parameters:**
+
+|Parameter|Type|Description|
+|---|---|---|
+|start|ISD.Math.CoordinateSystem|Start CoordinateSystem for transformation|
+|end|ISD.Math.CoordinateSystem|End CoordinateSystem for transformation|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Select and create /end WorkingPlane
+CoordinateSystem start = Context.ActiveCoorSys;
+// Get the Global CoordinateSystem
+CoordinateSystem end = CoordinateSystem.Global();
+// Move and rotate the part between the WorkingPlanes
+n.Move(start,end);
+```
+
+## Rotate
+
+Rotate (Transform) a Node
+
+**Parameters:**
+
+|Parameter|Type|default|Description|
+|---|---|---|---|
+|angle|ISD.BaseTypes.Angle||Angle in degrees|
+|vector*|ISD.Math.Vector3D|NormVector3D.E3|Rotating vector (angle is CCW, rotates from X-axis to Y-axis), default axis is Z|
+|point*|ISD.Math.Vector3D|New Point3D()|Rotating point, default Point is 0,0,0|
+
+**Returns** `self`
+
+**Example**
+
+```cs
+// Get the active Node
+Node n = Context.ActiveNode;
+// Rotate the Node
+n.Rotate(
+	20,
+	NormVector3D.E2,
+	new Point3D(10, 0, 0)
+);
+```
+
 # Scene
 
 ## Activate
