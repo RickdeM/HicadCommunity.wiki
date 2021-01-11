@@ -16,6 +16,67 @@ Node n = Context.ActiveNode;
 n.AttributeSet.SetObjectValue("U_ATTR", "VALUE");
 ```
 
+# Edge
+
+## GetLinkedFeature
+
+Get the linked feature of the edge
+
+**Returns** `ISD.CAD.Data.Feature`
+
+**Example**
+
+```cs
+// Select an edge
+Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
+// Get the feature which created the edge
+Feature featNode = e.GetLinkedFeature();
+```
+
+## GetLinkedFeatureID
+
+Get the linked feature ID of the edge
+
+**Returns** `string`
+
+**Example**
+
+```cs
+// Select an edge
+Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
+// Get the feature ID which created the edge
+int featNodeID = e.GetLinkedFeatureID();
+```
+
+## GetLinkedProtocolNode
+
+Get the linked protocol Node of the edge (Node where the feature is stored)
+
+**Returns** `ISD.CAD.Data.Node`
+
+**Example**
+
+```cs
+// Select an edge
+Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
+// Get the protocol node of the linked feature (Part where the feature is placed)
+Node featProtocolNode = e.GetLinkedProtocolNode();
+```
+
+## GetLinkedProtocolNodeID
+
+Get the linked protocol Node UID of the edge (Where the feature is stored)
+
+**Returns** `ISD.CAD.Data.Node`
+
+**Example**
+
+```cs
+// Select an edge
+Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
+// Get the protocol node of the linked feature (Part where the feature is placed)
+Node featProtocolNode = e.GetLinkedProtocolNode();
+```
 # Node
 
 ## GetEdges
