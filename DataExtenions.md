@@ -67,15 +67,15 @@ Node featProtocolNode = e.GetLinkedProtocolNode();
 
 Get the linked protocol Node UID of the edge (Where the feature is stored)
 
-**Returns** `ISD.CAD.Data.Node`
+**Returns** `string`
 
 **Example**
 
 ```cs
 // Select an edge
 Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
-// Get the protocol node of the linked feature (Part where the feature is placed)
-Node featProtocolNode = e.GetLinkedProtocolNode();
+// Get the protocol node ID of the linked feature (Part where the feature is placed)
+string featProtocolNodeID = e.GetLinkedProtocolNodeID();
 ```
 # Node
 
