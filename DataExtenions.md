@@ -77,6 +77,69 @@ Edge e = ISD.CAD.Interface.Selection.SelectEdge("Select Edge");
 // Get the protocol node ID of the linked feature (Part where the feature is placed)
 string featProtocolNodeID = e.GetLinkedProtocolNodeID();
 ```
+
+# Facet
+
+## GetLinkedFeature
+
+Get the linked feature of the facet
+
+**Returns** `ISD.CAD.Data.Feature`
+
+**Example**
+
+```cs
+// Select an Facet
+Facet f = ISD.CAD.Interface.Selection.SelectFacet("Select Facet");
+// Get the feature which created the facet
+Feature featNode = f.GetLinkedFeature();
+```
+
+## GetLinkedFeatureID
+
+Get the linked feature ID of the facet
+
+**Returns** `string`
+
+**Example**
+
+```cs
+// Select an Facet
+Facet f = ISD.CAD.Interface.Selection.SelectFacet("Select Facet");
+// Get the feature ID which created the facet
+int featNodeID = f.GetLinkedFeatureID();
+```
+
+## GetLinkedProtocolNode
+
+Get the linked protocol Node of the facet (Node where the feature is stored)
+
+**Returns** `ISD.CAD.Data.Node`
+
+**Example**
+
+```cs
+// Select an Facet
+Facet f = ISD.CAD.Interface.Selection.SelectFacet("Select Facet");
+// Get the protocol node of the linked feature (Part where the feature is placed)
+Node featProtocolNode = f.GetLinkedProtocolNode();
+```
+
+## GetLinkedProtocolNodeID
+
+Get the linked protocol Node UID of the facet (Where the feature is stored)
+
+**Returns** `string`
+
+**Example**
+
+```cs
+// Select an Facet
+Facet f = ISD.CAD.Interface.Selection.SelectFacet("Select Facet");
+// Get the protocol node ID of the linked feature (Part where the feature is placed)
+string featProtocolNodeID = f.GetLinkedProtocolNodeID();
+```
+
 # Node
 
 ## GetEdges
